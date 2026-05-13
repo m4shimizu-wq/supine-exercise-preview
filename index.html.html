@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>仰臥位エクササイズ — 1日10分、寝たままで | 跡見・清水研究室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Shippori+Mincho:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1611;
+    --ink-soft: #3d3530;
+    --ink-muted: #6b605a;
+    --paper: #faf6ef;
+    --paper-warm: #f3ebdc;
+    --paper-deep: #e8dfca;
+    --accent: #8b3a2e;
+    --accent-soft: #b85a48;
+    --gold: #a88030;
+    --line: #d4c8b0;
+    --line-soft: #e8dfca;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Shippori Mincho', 'Cormorant Garamond', serif;
+    line-height: 1.85;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  body[data-lang="en"] {
+    font-family: 'EB Garamond', 'Cormorant Garamond', serif;
+    line-height: 1.7;
+  }
+
+  /* === LANGUAGE SWITCHING === */
+  [data-lang-content="en"] { display: none; }
+  body[data-lang="en"] [data-lang-content="ja"] { display: none; }
+  body[data-lang="en"] [data-lang-content="en"] { display: block; }
+  body[data-lang="en"] [data-lang-content="en"].inline { display: inline; }
+
+  /* === HEADER === */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 246, 239, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line-soft);
+    padding: 0.9rem 0;
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .lab-name {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.18em;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  .lang-switch {
+    display: flex;
+    gap: 0;
+    align-items: center;
+    background: var(--paper-warm);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .lang-btn {
+    background: transparent;
+    border: none;
+    padding: 0.4rem 0.95rem;
+    font-family: 'EB Garamond', 'Shippori Mincho', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+  }
+
+  .lang-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .lang-btn:hover:not(.active) {
+    color: var(--ink);
+  }
+
+  /* === HERO === */
+  .hero {
+    padding: 7rem 2rem 6rem;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(232, 223, 202, 0.5), transparent),
+      linear-gradient(to bottom, var(--paper-warm), var(--paper));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 1.2s ease-out 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp 1.2s ease-out 0.4s forwards;
+  }
+
+  body[data-lang="en"] .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    color: var(--ink-soft);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 1.2s ease-out 0.6s forwards;
+  }
+
+  body[data-lang="en"] .hero-subtitle {
+    font-family: 'EB Garamond', serif;
+    letter-spacing: 0.02em;
+    font-style: italic;
+  }
+
+  .hero-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    margin: 2.5rem auto;
+    opacity: 0;
+    animation: fadeUp 1.2s ease-out 0.8s forwards;
+  }
+
+  .ornament-line {
+    width: 80px;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .ornament-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    transform: rotate(45deg);
+    border-radius: 0;
+  }
+
+  .hero-lead {
+    max-width: 680px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    line-height: 2.1;
+    color: var(--ink-soft);
+    opacity: 0;
+    animation: fadeUp 1.2s ease-out 1s forwards;
+  }
+
+  body[data-lang="en"] .hero-lead {
+    font-size: 1.15rem;
+    line-height: 1.8;
+  }
+
+  .hero-lead p { margin-bottom: 1rem; }
+
+  /* === SECTION GENERAL === */
+  section {
+    padding: 6rem 2rem;
+    max-width: 920px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .section-num {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+    display: block;
+  }
+
+  h2 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  body[data-lang="en"] h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-style: italic;
+    letter-spacing: 0;
+  }
+
+  .section-subtitle {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+    margin-bottom: 3rem;
+    letter-spacing: 0.02em;
+  }
+
+  body[data-lang="en"] .section-subtitle {
+    font-family: 'Shippori Mincho', serif;
+    font-style: normal;
+    font-size: 1rem;
+  }
+
+  h3 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 2.5rem 0 1rem;
+    letter-spacing: 0.03em;
+  }
+
+  body[data-lang="en"] h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  p {
+    font-size: 1.05rem;
+    line-height: 2;
+    color: var(--ink-soft);
+    margin-bottom: 1.5rem;
+  }
+
+  body[data-lang="en"] p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+
+  /* === SECTION 1: GREETING === */
+  .greeting {
+    background: linear-gradient(to bottom, var(--paper), var(--paper-warm));
+    padding: 7rem 2rem 7rem;
+    max-width: none;
+    position: relative;
+  }
+
+  .greeting::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--line), transparent);
+  }
+
+  .greeting::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--line), transparent);
+  }
+
+  .greeting-inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .greeting-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .greeting-from {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .greeting-name {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  body[data-lang="en"] .greeting-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .greeting-title-en {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+  }
+
+  .greeting-text {
+    font-size: 1.08rem;
+    line-height: 2.2;
+    color: var(--ink-soft);
+  }
+
+  body[data-lang="en"] .greeting-text {
+    font-size: 1.15rem;
+    line-height: 1.85;
+  }
+
+  .greeting-text p {
+    margin-bottom: 1.6rem;
+  }
+
+  .greeting-text p.opening {
+    font-size: 1.18rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  body[data-lang="en"] .greeting-text p.opening {
+    font-style: italic;
+  }
+
+  .greeting-emphasis {
+    color: var(--accent);
+    font-weight: 600;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1px;
+  }
+
+  .greeting-signature {
+    text-align: right;
+    margin-top: 3rem;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.1em;
+  }
+
+  body[data-lang="en"] .greeting-signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .image-placeholder {
+    background: var(--paper-deep);
+    border: 1px dashed var(--line);
+    padding: 3rem 2rem;
+    margin: 3rem 0;
+    text-align: center;
+    color: var(--ink-muted);
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+
+  /* === SECTION 2: BACKGROUND === */
+  .subsection {
+    margin-top: 3.5rem;
+  }
+
+  .subsection h3 {
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    font-size: 1.4rem;
+  }
+
+  body[data-lang="en"] .subsection h3 {
+    font-size: 1.55rem;
+  }
+
+  /* === SECTION 3: HOW TO === */
+  .how-to {
+    background: linear-gradient(to bottom, var(--paper-warm), var(--paper));
+    padding: 6rem 2rem;
+    max-width: none;
+  }
+
+  .how-to-inner {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .delivery-tier {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 2.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    transition: all 0.4s ease;
+  }
+
+  .delivery-tier:hover {
+    border-color: var(--accent);
+    box-shadow: 0 10px 40px -10px rgba(139, 58, 46, 0.15);
+  }
+
+  .tier-num {
+    position: absolute;
+    top: -12px;
+    left: 2.5rem;
+    background: var(--paper);
+    padding: 0 0.8rem;
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .tier-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  body[data-lang="en"] .tier-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.5rem;
+  }
+
+  .tier-content {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .video-placeholder {
+    background: linear-gradient(135deg, #2a2421, #4a3f38);
+    aspect-ratio: 16/9;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(250, 246, 239, 0.6);
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    margin-top: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .video-placeholder::before {
+    content: '▶';
+    font-size: 3rem;
+    margin-right: 1rem;
+    opacity: 0.4;
+  }
+
+  .pdf-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+    padding: 0.8rem 1.8rem;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .pdf-button:hover {
+    background: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  /* === WARNINGS === */
+  .warnings {
+    background: rgba(184, 90, 72, 0.05);
+    border-left: 3px solid var(--accent);
+    padding: 2rem 2.2rem;
+    margin: 3rem 0;
+  }
+
+  .warnings h4 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.05rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  body[data-lang="en"] .warnings h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  .warnings ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .warnings li {
+    padding: 0.4rem 0 0.4rem 1.5rem;
+    position: relative;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    line-height: 1.7;
+  }
+
+  .warnings li::before {
+    content: '◇';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.7rem;
+    top: 0.7rem;
+  }
+
+  /* === EXERCISE TABLE === */
+  .exercise-table {
+    margin: 3rem 0;
+    border-collapse: collapse;
+    width: 100%;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+
+  .exercise-table th {
+    background: var(--paper-deep);
+    color: var(--ink);
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 600;
+    text-align: left;
+    padding: 1rem 1.2rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--line);
+  }
+
+  body[data-lang="en"] .exercise-table th {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: 1rem;
+  }
+
+  .exercise-table td {
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  .exercise-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .exercise-table td:first-child {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 500;
+    width: 60px;
+  }
+
+  /* === SECTION 4: RESEARCH === */
+  .research-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 2.5rem;
+    margin: 2rem 0;
+    border-radius: 2px;
+  }
+
+  .research-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+  }
+
+  .research-list li {
+    padding: 0.6rem 0;
+    border-bottom: 1px dotted var(--line);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.98rem;
+  }
+
+  body[data-lang="en"] .research-list li {
+    font-size: 1.05rem;
+  }
+
+  .research-list li:last-child {
+    border-bottom: none;
+  }
+
+  .research-list .label {
+    font-family: 'Shippori Mincho', serif;
+    color: var(--ink);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  body[data-lang="en"] .research-list .label {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+  }
+
+  .research-list .value {
+    color: var(--ink-soft);
+  }
+
+  .findings {
+    list-style: none;
+    padding: 0;
+  }
+
+  .findings li {
+    padding: 1rem 0 1rem 2rem;
+    position: relative;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+    line-height: 1.8;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .findings li:last-child {
+    border-bottom: none;
+  }
+
+  .findings li::before {
+    content: '●';
+    position: absolute;
+    left: 0;
+    top: 1.1rem;
+    color: var(--accent);
+    font-size: 0.6rem;
+  }
+
+  .findings .finding-label {
+    font-family: 'Shippori Mincho', serif;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  body[data-lang="en"] .findings .finding-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  /* === SECTION 5: TIPS === */
+  .tips {
+    background: linear-gradient(135deg, var(--paper-warm) 0%, var(--paper) 100%);
+    padding: 6rem 2rem;
+    max-width: none;
+  }
+
+  .tips-inner {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .tip-card {
+    background: var(--paper);
+    padding: 2rem;
+    border: 1px solid var(--line);
+    transition: all 0.4s ease;
+    position: relative;
+  }
+
+  .tip-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px -10px rgba(139, 58, 46, 0.18);
+  }
+
+  .tip-num {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 2.5rem;
+    color: var(--line);
+    line-height: 1;
+  }
+
+  .tip-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.03em;
+  }
+
+  body[data-lang="en"] .tip-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  .tip-text {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  /* === FAQ === */
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+    padding: 1.5rem 0;
+  }
+
+  .faq-question {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    padding: 0.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    font-size: 1.08rem;
+    letter-spacing: 0.02em;
+    list-style: none;
+    line-height: 1.6;
+  }
+
+  body[data-lang="en"] .faq-question {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.2rem;
+  }
+
+  .faq-question::-webkit-details-marker { display: none; }
+
+  .faq-question::after {
+    content: '+';
+    color: var(--accent);
+    font-size: 1.5rem;
+    font-weight: 300;
+    transition: transform 0.3s ease;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  details[open] .faq-question::after {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    margin-top: 1rem;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  /* === TEAM === */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .team-card {
+    padding: 1.8rem;
+    border: 1px solid var(--line-soft);
+    border-radius: 2px;
+    background: var(--paper);
+    transition: all 0.3s ease;
+  }
+
+  .team-card.lead {
+    border: 1px solid var(--accent);
+    background: linear-gradient(to bottom right, rgba(184, 90, 72, 0.03), var(--paper));
+  }
+
+  .team-card.lead .role-tag {
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  .team-card:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+  }
+
+  .role-tag {
+    display: inline-block;
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 0.75rem;
+    background: var(--paper-deep);
+    color: var(--ink);
+    padding: 0.2rem 0.7rem;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .team-name {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+    letter-spacing: 0.04em;
+  }
+
+  body[data-lang="en"] .team-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.25rem;
+  }
+
+  .team-affiliation {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  body[data-lang="en"] .team-affiliation {
+    font-style: italic;
+  }
+
+  /* === PAPER & RESOURCES === */
+  .paper-citation {
+    background: var(--paper-warm);
+    border-left: 3px solid var(--ink);
+    padding: 1.8rem 2rem;
+    margin: 2rem 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.02rem;
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+
+  .paper-citation .authors {
+    font-weight: 600;
+    color: var(--ink);
+    font-style: normal;
+    font-family: 'Shippori Mincho', serif;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  body[data-lang="en"] .paper-citation .authors {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+
+  .paper-citation .journal {
+    font-weight: 600;
+    color: var(--ink);
+    font-style: normal;
+  }
+
+  .read-paper-link {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.6rem 1.4rem;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    transition: background 0.3s ease;
+  }
+
+  body[data-lang="en"] .read-paper-link {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+  }
+
+  .read-paper-link:hover {
+    background: var(--accent);
+  }
+
+  .resources-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+  }
+
+  .resources-list li {
+    padding: 0.8rem 0;
+    border-bottom: 1px dotted var(--line);
+  }
+
+  .resources-list a {
+    color: var(--ink);
+    text-decoration: none;
+    font-family: 'Shippori Mincho', serif;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  body[data-lang="en"] .resources-list a {
+    font-family: 'EB Garamond', serif;
+  }
+
+  .resources-list a:hover {
+    color: var(--accent);
+  }
+
+  .resources-list a::before {
+    content: '→';
+    color: var(--accent);
+  }
+
+  /* === MEDIA === */
+  .media-intro {
+    text-align: center;
+    margin: 2rem 0 3rem;
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    line-height: 1.9;
+  }
+
+  .media-intro strong {
+    color: var(--accent);
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 600;
+  }
+
+  body[data-lang="en"] .media-intro strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+
+  .media-list {
+    list-style: none;
+    padding: 0;
+    columns: 2;
+    column-gap: 2.5rem;
+  }
+
+  .media-list li {
+    padding: 0.7rem 0;
+    break-inside: avoid;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .media-list a {
+    color: var(--ink);
+    text-decoration: none;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+  }
+
+  body[data-lang="en"] .media-list a {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.02rem;
+  }
+
+  .media-list a:hover {
+    color: var(--accent);
+  }
+
+  .media-list .interview-badge {
+    display: inline-block;
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 0.7rem;
+    background: var(--accent);
+    color: var(--paper);
+    padding: 0.1rem 0.5rem;
+    margin-left: 0.5rem;
+    letter-spacing: 0.05em;
+    vertical-align: middle;
+  }
+
+  /* === CONTACT === */
+  .contact-form {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 3rem;
+    margin-top: 3rem;
+  }
+
+  .checkbox-group {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1rem;
+  }
+
+  .checkbox-group li {
+    padding: 0.6rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+  }
+
+  .checkbox-group li::before {
+    content: '□';
+    color: var(--accent);
+    font-size: 1.2rem;
+  }
+
+  /* === FOOTER === */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 4rem 2rem 2.5rem;
+    margin-top: 6rem;
+  }
+
+  .footer-inner {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    justify-content: center;
+  }
+
+  .footer-links a {
+    color: rgba(250, 246, 239, 0.8);
+    text-decoration: none;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+    letter-spacing: 0.05em;
+  }
+
+  body[data-lang="en"] .footer-links a {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+  }
+
+  .footer-links a:hover {
+    color: var(--paper);
+  }
+
+  .footer-divider {
+    height: 1px;
+    background: rgba(250, 246, 239, 0.15);
+    margin: 2rem 0;
+  }
+
+  .copyright {
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(250, 246, 239, 0.5);
+    margin-bottom: 1.5rem;
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+  }
+
+  .disclaimer {
+    font-size: 0.78rem;
+    color: rgba(250, 246, 239, 0.4);
+    line-height: 1.7;
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* === ANIMATIONS === */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s ease-out;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 768px) {
+    section, .how-to, .tips, .greeting {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+    .hero {
+      padding: 5rem 1.5rem 4rem;
+    }
+    .greeting {
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+    .media-list {
+      columns: 1;
+    }
+    .header-inner {
+      padding: 0 1.5rem;
+    }
+    .lab-name {
+      font-size: 0.85rem;
+    }
+    h2 { font-size: 1.7rem; }
+    p { font-size: 1rem; }
+    .greeting-text { font-size: 1.02rem; }
+  }
+
+  /* Selection */
+  ::selection {
+    background: var(--accent);
+    color: var(--paper);
+  }
+</style>
+</head>
+<body data-lang="ja">
+
+<!-- ========== HEADER ========== -->
+<header>
+  <div class="header-inner">
+    <div class="lab-name" data-lang-content="ja">跡見・清水研究室</div>
+    <div class="lab-name" data-lang-content="en">Atomi–Shimizu Laboratory</div>
+    <div class="lang-switch" role="tablist" aria-label="Language">
+      <button class="lang-btn active" data-set-lang="ja" aria-label="日本語">日本語</button>
+      <button class="lang-btn" data-set-lang="en" aria-label="English">English</button>
+    </div>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span data-lang-content="ja">2026年 PLOS One誌掲載研究より</span>
+      <span data-lang-content="en">From our research published in PLOS One, 2026</span>
+    </div>
+
+    <h1 class="hero-title">
+      <span data-lang-content="ja">仰臥位エクササイズ</span>
+      <span data-lang-content="en">The Supine Exercise Program</span>
+    </h1>
+
+    <div class="hero-subtitle">
+      <span data-lang-content="ja">1日10分、寝たままで、バランスと敏捷性を取り戻す</span>
+      <span data-lang-content="en">Ten minutes a day, lying down — to restore balance and agility</span>
+    </div>
+
+    <div class="hero-ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-dot"></div>
+      <div class="ornament-line"></div>
+    </div>
+
+    <div class="hero-lead">
+      <div data-lang-content="ja">
+        <p>仰向けに寝た姿勢から、足の指、足首、体幹を順に意識して動かす、わずか10分間のエクササイズ。</p>
+        <p>私たちの研究で、<strong style="color: var(--accent);">2週間続けることで、立ち姿勢のバランスと敏捷性が改善する</strong>ことが明らかになりました。</p>
+        <p>重力に逆らわない仰臥位だからこそ、本来あるべき身体の動きを神経と筋肉が「再び学ぶ」ことができる—。</p>
+      </div>
+      <div data-lang-content="en">
+        <p>A ten-minute routine performed lying on your back, attending in sequence to the toes, the ankles, and the trunk.</p>
+        <p>Our research has shown that <strong style="color: var(--accent);">two weeks of daily practice can measurably improve standing balance and agility.</strong></p>
+        <p>The supine position releases the body from working against gravity — and in that released state, the nervous system and muscles can relearn the coordination they were always meant to have.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 1: GREETING ========== -->
+<section class="greeting" id="greeting">
+  <div class="greeting-inner">
+    <div class="greeting-header reveal">
+      <div class="greeting-from">
+        <span data-lang-content="ja">研究者からのご挨拶</span>
+        <span data-lang-content="en">A Note from the Researcher</span>
+      </div>
+      <div class="greeting-name">
+        <span data-lang-content="ja">跡見 順子</span>
+        <span data-lang-content="en">Yoriko Atomi, Ph.D.</span>
+      </div>
+      <div class="greeting-title-en">
+        <span data-lang-content="ja">東京農工大学 客員教授 / 電気通信大学 脳・医工学研究センター 特任教授</span>
+        <span data-lang-content="en">Specially Appointed Professor, University of Electro-Communications<br>Visiting Professor, Tokyo University of Agriculture and Technology</span>
+      </div>
+    </div>
+
+    <div class="greeting-text reveal">
+      <div data-lang-content="ja">
+        <p class="opening">私は81歳になりました。今も毎日、目が覚めるとすぐにこの仰臥位エクササイズを行っています。膝や腰の痛みも、これで管理できるようになりました。</p>
+        <p>人類は、4本足の身体設計を持ちながら、2本足で立って歩く存在へと進化しました。これは生物学的に見れば、とても不思議で、不安定な選択です。だからこそ私は、<span class="greeting-emphasis">「自分の立ち姿勢も動作も、本当は正しく行えていないかもしれない」と考えた方がよい</span>と、研究を通じて確信するようになりました。</p>
+        <p>立っている時、座っている時、歩いている時、私たちの身体は重力と戦っています。その戦いの中で、いつの間にか神経と筋肉の連携—神経筋協応—がほぐれていく。これが、加齢や運動不足によるバランスの低下、転倒の原因の一つだと私は考えてきました。</p>
+        <p>では、どうすればその連携を取り戻せるか。</p>
+        <p>その答えの一つが、「重力を抜く姿勢=仰臥位」で、身体感覚に意識を向けながらゆっくり動かすこと、でした。</p>
+        <p>骨格筋は、私たちが自分の意志で変えられる、身体の中で唯一の組織です。そして、細胞は何歳になっても適応する力を失いません。<span class="greeting-emphasis">だから、始めるのに遅すぎることはないのです。</span></p>
+        <p>このエクササイズは、私の長男であり理学療法士の跡見友章(杏林大学保健学部教授)と、孫娘で東京農工大学博士後期課程に在籍した跡見綾、そして長年共に研究を続けてきた清水美穂、藤田直子、堀ノ内伸宏、渡邊敏行、佐藤瑞樹、大谷内正輝、高野渉ら、家族と仲間とともに育ててきたものです。</p>
+        <p>一人でも多くの方の、毎朝の10分間が、健やかな一日のはじまりとなりますように。</p>
+      </div>
+      <div data-lang-content="en">
+        <p class="opening">I have just turned 81. Every morning, as soon as I wake up, I begin with this supine exercise. It is how I have come to manage my own knee and lower back discomfort.</p>
+        <p>Humanity evolved with a four-legged body design and then chose to stand and walk on two. Biologically, this is a strange and unstable choice. Through my years of research, I have come to believe that <span class="greeting-emphasis">we would do well to assume that our own standing posture and movements may not, in fact, be working as they should.</span></p>
+        <p>Standing, sitting, walking — our bodies are constantly negotiating with gravity. Somewhere along the way, the conversation between nerve and muscle — what we call neuromuscular coordination — quietly loosens. This, I have come to think, is one of the real reasons behind the loss of balance and the risk of falls that come with age or inactivity.</p>
+        <p>So how do we restore that conversation?</p>
+        <p>One answer, I found, lies in lying down: in the supine position that releases us from gravity's pull, and in moving slowly while attending to the body's own sensations.</p>
+        <p>Skeletal muscle is the one tissue in the body we can voluntarily change. And our cells never lose their capacity to adapt. <span class="greeting-emphasis">So it is never too late to begin.</span></p>
+        <p>This exercise has grown out of the work of my eldest son, Tomoaki Atomi (physical therapist; Professor at Kyorin University), my granddaughter Aya Atomi (then a doctoral student at Tokyo University of Agriculture and Technology), and our longtime research companions Miho Shimizu, Naoko Fujita, Nobuhiro Horinouchi, Toshiyuki Watanabe, Mizuki Sato, Masateru Oyauchi, and Wataru Takano — family and friends across generations.</p>
+        <p>May the ten minutes you spend each morning become the gentle beginning of a healthy day.</p>
+      </div>
+
+      <div class="greeting-signature">
+        <span data-lang-content="ja">跡見 順子</span>
+        <span data-lang-content="en">Yoriko Atomi</span>
+      </div>
+    </div>
+
+    <div class="image-placeholder reveal">
+      <span data-lang-content="ja">[画像挿入:順子先生のお写真(できればエクササイズをされているお姿)]</span>
+      <span data-lang-content="en">[Image placeholder: Photograph of Professor Atomi (ideally performing the exercise)]</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 2: BACKGROUND ========== -->
+<section id="background">
+  <span class="section-num">02 — <span data-lang-content="ja" class="inline">研究の背景</span><span data-lang-content="en" class="inline">Background</span></span>
+  <h2>
+    <span data-lang-content="ja">なぜ「寝た姿勢」が、立ち姿勢を変えるのか</span>
+    <span data-lang-content="en">Why a lying-down position can change the way you stand</span>
+  </h2>
+  <div class="section-subtitle">
+    <span data-lang-content="ja">— 仰臥位エクササイズが目指すもの</span>
+    <span data-lang-content="en">— What the supine exercise is for</span>
+  </div>
+
+  <div class="subsection reveal">
+    <h3>
+      <span data-lang-content="ja">4本足から2本足へ:人類の身体設計の謎</span>
+      <span data-lang-content="en">From four legs to two: the puzzle of human design</span>
+    </h3>
+    <div data-lang-content="ja">
+      <p>私たち人類は、進化の過程で「4本足の身体設計」のまま「2本足で立つ」という、生物学的にはとても困難な選択をしました。</p>
+      <p>その結果、私たちの身体は常に「重力との戦い」を強いられています。</p>
+      <p>立っている時、ちょっとした油断で姿勢が崩れる。階段で足を踏み外しそうになる。これらは「年齢のせい」ではなく、<strong>身体が本来の協調性を失いかけているサイン</strong>かもしれません。</p>
+    </div>
+    <div data-lang-content="en">
+      <p>We humans evolved with a body designed for four-legged locomotion — and then, somewhere along the way, made the biologically difficult choice to stand on two.</p>
+      <p>The result is that our bodies are in constant negotiation with gravity.</p>
+      <p>When our posture wavers in a moment of distraction, when we nearly miss a step on the stairs — these may not be "signs of age" so much as signals that <strong>the body's intrinsic coordination is beginning to slip.</strong></p>
+    </div>
+  </div>
+
+  <div class="subsection reveal">
+    <h3>
+      <span data-lang-content="ja">神経筋協応 — 身体を動かす「司令塔と実働部隊」の対話</span>
+      <span data-lang-content="en">Neuromuscular coordination — the conversation between nerve and muscle</span>
+    </h3>
+    <div data-lang-content="ja">
+      <p>私たちが滑らかに動けるのは、筋肉が強いからではありません。<strong>神経が筋肉に正しく指令を送り、筋肉が応答する</strong>—この「神経筋協応(neuromuscular coordination)」が機能しているからです。</p>
+      <p>筋肥大やパワー強化のトレーニングは、もちろん大切です。しかし、<strong>協応性の改善は、それとは別の道筋</strong>で取り組む必要があります。</p>
+    </div>
+    <div data-lang-content="en">
+      <p>We move smoothly not because our muscles are strong, but because the nerves command precisely and the muscles respond — because this conversation, <em>neuromuscular coordination</em>, is functioning.</p>
+      <p>Strength training and hypertrophy work matter, of course. But <strong>restoring coordination is a different path</strong>, requiring a different kind of practice.</p>
+    </div>
+  </div>
+
+  <div class="subsection reveal">
+    <h3>
+      <span data-lang-content="ja">仰臥位の意味 — 重力を抜くからこそ、身体に集中できる</span>
+      <span data-lang-content="en">Why supine — releasing gravity to attend to the body</span>
+    </h3>
+    <div data-lang-content="ja">
+      <p>立った姿勢では、無意識のうちに姿勢を保つためのエネルギーが使われています。仰向けに寝た姿勢(仰臥位)は、その重力負荷から身体を解放します。</p>
+      <p>重力に逆らう必要がない状態だからこそ、<strong>「足の指の動き」「足首の角度」「体幹のわずかな緊張」</strong>といった身体感覚に集中できる。</p>
+      <p>これは、神経と筋肉が「本来あるべき対話」を再学習するための、最も穏やかな環境なのです。</p>
+    </div>
+    <div data-lang-content="en">
+      <p>Standing, we are constantly spending energy — unconsciously — to maintain posture. The supine position releases us from that gravitational load.</p>
+      <p>Freed from the work of standing, the attention can settle on <strong>the movement of the toes, the angle of the ankle, the subtle engagement of the trunk</strong> — the body's own sensations.</p>
+      <p>This is, we believe, the gentlest environment in which the conversation between nerve and muscle can be relearned.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 3: HOW TO ========== -->
+<section class="how-to" id="howto">
+  <div class="how-to-inner">
+    <span class="section-num">03 — <span data-lang-content="ja" class="inline">実践</span><span data-lang-content="en" class="inline">Practice</span></span>
+    <h2>
+      <span data-lang-content="ja">仰臥位エクササイズのやり方</span>
+      <span data-lang-content="en">How to Practice the Supine Exercise</span>
+    </h2>
+    <div class="section-subtitle">
+      <span data-lang-content="ja">— 動画・写真・PDF、お好みの方法で</span>
+      <span data-lang-content="en">— Video, photos, or PDF — choose what works for you</span>
+    </div>
+
+    <div class="warnings reveal">
+      <h4>
+        <span data-lang-content="ja">⚠ はじめる前に</span>
+        <span data-lang-content="en">⚠ Before You Begin</span>
+      </h4>
+      <ul data-lang-content="ja">
+        <li>床の上やマット、ベッドの上など、安定して仰向けになれる場所で行ってください。</li>
+        <li>動作中に<strong>痛みを感じる場合は、すぐに中止</strong>してください。</li>
+        <li>持病・疾患のある方、医師の指導を受けている方は、<strong>事前に主治医にご相談</strong>ください。</li>
+        <li>妊娠中の方は、<strong>必ず産科の主治医にご相談</strong>ください。</li>
+        <li>全体で約10分。ご自分のペースで、ゆっくり行ってください。</li>
+      </ul>
+      <ul data-lang-content="en">
+        <li>Practice on a stable surface — a mat, a yoga mat, or a firm bed.</li>
+        <li><strong>Stop immediately if you feel any pain.</strong></li>
+        <li>If you have any chronic condition or are under medical care, <strong>please consult your physician before beginning.</strong></li>
+        <li>If you are pregnant, <strong>please consult your obstetrician.</strong></li>
+        <li>The full program takes about ten minutes. Move at your own pace.</li>
+      </ul>
+    </div>
+
+    <!-- Delivery Tier 1: Video -->
+    <div class="delivery-tier reveal">
+      <span class="tier-num">
+        <span data-lang-content="ja">第1層・推奨</span>
+        <span data-lang-content="en">Tier I · Recommended</span>
+      </span>
+      <h3 class="tier-title">
+        <span data-lang-content="ja">動画で学ぶ</span>
+        <span data-lang-content="en">Learn by Video</span>
+      </h3>
+      <div class="tier-content">
+        <p data-lang-content="ja">エクササイズの全体像と各動作の正確なやり方を、約10分の動画でご覧いただけます。各動作のタイムスタンプから、ピンポイントで復習することもできます。</p>
+        <p data-lang-content="en">The complete program, with the correct execution of each movement, is presented in a single ten-minute video. Time-stamped chapters let you return to specific movements with ease.</p>
+        <div class="video-placeholder">
+          <span data-lang-content="ja">動画埋め込みエリア(YouTube限定公開)</span>
+          <span data-lang-content="en">Video embed area (YouTube unlisted)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delivery Tier 2: Photos -->
+    <div class="delivery-tier reveal">
+      <span class="tier-num">
+        <span data-lang-content="ja">第2層</span>
+        <span data-lang-content="en">Tier II</span>
+      </span>
+      <h3 class="tier-title">
+        <span data-lang-content="ja">連続写真+解説で学ぶ</span>
+        <span data-lang-content="en">Learn by Step-by-Step Photos</span>
+      </h3>
+      <div class="tier-content">
+        <p data-lang-content="ja">動画と合わせて、または動画が見られない環境のために、各動作の連続写真とテキスト解説をご用意しております。</p>
+        <p data-lang-content="en">To complement the video — or for moments when video is not available — we provide step-by-step photographs and written instructions for each movement.</p>
+        <div class="image-placeholder">
+          <span data-lang-content="ja">[各エクササイズの連続写真と解説をここに掲載]</span>
+          <span data-lang-content="en">[Step-by-step photographs and instructions for each movement]</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delivery Tier 3: PDF -->
+    <div class="delivery-tier reveal">
+      <span class="tier-num">
+        <span data-lang-content="ja">第3層</span>
+        <span data-lang-content="en">Tier III</span>
+      </span>
+      <h3 class="tier-title">
+        <span data-lang-content="ja">PDFをダウンロード</span>
+        <span data-lang-content="en">Download the PDF</span>
+      </h3>
+      <div class="tier-content">
+        <p data-lang-content="ja">ご自宅で印刷したり、介護施設・リハビリ施設で配布できる、A4サイズのPDF版もご用意しております。</p>
+        <p data-lang-content="en">An A4 printable PDF version is also available for personal use, for distribution in care facilities, or for use in rehabilitation settings.</p>
+        <a href="#" class="pdf-button">
+          <span data-lang-content="ja">📄 仰臥位エクササイズ ガイド(日本語版)PDF</span>
+          <span data-lang-content="en">📄 Supine Exercise Guide (English) PDF</span>
+        </a>
+      </div>
+    </div>
+
+    <h3 class="reveal" style="margin-top: 4rem;">
+      <span data-lang-content="ja">エクササイズの構成</span>
+      <span data-lang-content="en">Structure of the Program</span>
+    </h3>
+
+    <table class="exercise-table reveal">
+      <thead>
+        <tr data-lang-content="ja">
+          <th>順</th>
+          <th>パート</th>
+          <th>目的</th>
+          <th>所要時間</th>
+        </tr>
+        <tr data-lang-content="en">
+          <th>No.</th>
+          <th>Part</th>
+          <th>Purpose</th>
+          <th>Duration</th>
+        </tr>
+      </thead>
+      <tbody data-lang-content="ja">
+        <tr><td>1</td><td>準備・身体感覚への気づき</td><td>仰臥位での身体状態の確認</td><td>1分</td></tr>
+        <tr><td>2</td><td>足指の動き</td><td>足部の固有感覚の覚醒</td><td>2分</td></tr>
+        <tr><td>3</td><td>足首の動き</td><td>足関節の協応性</td><td>2分</td></tr>
+        <tr><td>4</td><td>下肢の動き</td><td>膝・股関節の連動</td><td>2分</td></tr>
+        <tr><td>5</td><td>体幹との連動</td><td>体幹安定性と下肢協調</td><td>2分</td></tr>
+        <tr><td>6</td><td>統合・整理</td><td>全身の協応の確認</td><td>1分</td></tr>
+      </tbody>
+      <tbody data-lang-content="en">
+        <tr><td>1</td><td>Settling in, body awareness</td><td>Settling into the supine position</td><td>1 min</td></tr>
+        <tr><td>2</td><td>Toes</td><td>Awakening proprioception in the feet</td><td>2 min</td></tr>
+        <tr><td>3</td><td>Ankles</td><td>Coordination at the ankle joint</td><td>2 min</td></tr>
+        <tr><td>4</td><td>Lower limbs</td><td>Connecting knee and hip</td><td>2 min</td></tr>
+        <tr><td>5</td><td>Trunk integration</td><td>Trunk stability with lower limbs</td><td>2 min</td></tr>
+        <tr><td>6</td><td>Whole-body integration</td><td>Closing — sensing the body as a whole</td><td>1 min</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== SECTION 4: RESEARCH ========== -->
+<section id="research">
+  <span class="section-num">04 — <span data-lang-content="ja" class="inline">科学的根拠</span><span data-lang-content="en" class="inline">Evidence</span></span>
+  <h2>
+    <span data-lang-content="ja">研究で分かったこと</span>
+    <span data-lang-content="en">What Our Research Showed</span>
+  </h2>
+  <div class="section-subtitle">
+    <span data-lang-content="ja">— PLOS One誌に掲載された研究のご紹介</span>
+    <span data-lang-content="en">— Findings from our PLOS One publication</span>
+  </div>
+
+  <div class="subsection reveal">
+    <h3>
+      <span data-lang-content="ja">研究の概要</span>
+      <span data-lang-content="en">Study Overview</span>
+    </h3>
+    <div class="research-card">
+      <p data-lang-content="ja">私たちは、健康な成人を対象に、ランダム化クロスオーバー試験と前後比較試験を組み合わせた研究を行いました。</p>
+      <p data-lang-content="en">We conducted a study combining randomized crossover and pre–post trial designs in healthy adults.</p>
+
+      <ul class="research-list" data-lang-content="ja">
+        <li><span class="label">対象</span><span class="value">健康な成人</span></li>
+        <li><span class="label">介入</span><span class="value">1日10分の仰臥位エクササイズを2週間継続</span></li>
+        <li><span class="label">評価指標</span><span class="value">立位バランス、敏捷性、柔軟性など</span></li>
+        <li><span class="label">公表</span><span class="value">PLOS One誌(2026年4月29日)</span></li>
+        <li><span class="label">論文DOI</span><span class="value">10.1371/journal.pone.0345749</span></li>
+      </ul>
+      <ul class="research-list" data-lang-content="en">
+        <li><span class="label">Participants</span><span class="value">Healthy adults</span></li>
+        <li><span class="label">Intervention</span><span class="value">10-min supine exercise, daily for two weeks</span></li>
+        <li><span class="label">Outcomes</span><span class="value">Standing balance, agility, flexibility</span></li>
+        <li><span class="label">Publication</span><span class="value">PLOS One (29 April 2026)</span></li>
+        <li><span class="label">DOI</span><span class="value">10.1371/journal.pone.0345749</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="subsection reveal">
+    <h3>
+      <span data-lang-content="ja">主な結果</span>
+      <span data-lang-content="en">Key Findings</span>
+    </h3>
+    <ul class="findings" data-lang-content="ja">
+      <li><span class="finding-label">立位バランスの改善:</span>閉眼での片足立ち時間が有意に延長</li>
+      <li><span class="finding-label">敏捷性の向上:</span>Side-step testでの動作速度が向上</li>
+      <li><span class="finding-label">柔軟性の改善:</span>体幹の前屈・側屈の可動域が向上</li>
+      <li><span class="finding-label">重要な点:</span>これらの改善は、<strong>筋肥大やパワー強化ではなく、神経筋協応の改善</strong>によると考えられます</li>
+    </ul>
+    <ul class="findings" data-lang-content="en">
+      <li><span class="finding-label">Improved standing balance:</span> Significant increase in single-leg standing time with eyes closed</li>
+      <li><span class="finding-label">Improved agility:</span> Faster performance on the side-step test</li>
+      <li><span class="finding-label">Improved flexibility:</span> Greater range of motion in trunk flexion and lateral bending</li>
+      <li><span class="finding-label">A key point:</span> These improvements appear to come <strong>not from muscle hypertrophy or strength gain, but from improved neuromuscular coordination.</strong></li>
+    </ul>
+  </div>
+
+  <div class="subsection reveal">
+    <h3>
+      <span data-lang-content="ja">なぜ2週間で変化が起こるのか</span>
+      <span data-lang-content="en">Why Two Weeks Is Enough</span>
+    </h3>
+    <div data-lang-content="ja">
+      <p>筋肉そのものが太くなるには、もっと長い期間が必要です。2週間という短期間で改善が見られたということは、<strong>身体に元々備わっていた協調性が「再び引き出された」</strong>と考えるのが自然です。</p>
+      <p>神経と筋肉の対話を取り戻す—これがこのエクササイズの本質です。</p>
+    </div>
+    <div data-lang-content="en">
+      <p>Muscle hypertrophy itself requires considerably longer. The fact that improvements appeared within two weeks suggests, most naturally, that <strong>the coordination was already there — and was simply being drawn out again.</strong></p>
+      <p>Restoring the conversation between nerve and muscle — this is what the exercise is, at its heart.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 5: TIPS ========== -->
+<section class="tips" id="tips">
+  <div class="tips-inner">
+    <span class="section-num">05 — <span data-lang-content="ja" class="inline">続けるために</span><span data-lang-content="en" class="inline">Daily Practice</span></span>
+    <h2>
+      <span data-lang-content="ja">毎日続けるためのヒント</span>
+      <span data-lang-content="en">Gentle Suggestions for Daily Practice</span>
+    </h2>
+
+    <div class="tips-grid">
+      <div class="tip-card reveal">
+        <div class="tip-num">i</div>
+        <h4 class="tip-title">
+          <span data-lang-content="ja">朝、目が覚めてすぐ</span>
+          <span data-lang-content="en">First thing in the morning</span>
+        </h4>
+        <p class="tip-text">
+          <span data-lang-content="ja">跡見順子先生のおすすめは「ベッドの上で、起き上がる前に」。一日のはじまりに、身体感覚を呼び覚まします。</span>
+          <span data-lang-content="en">Professor Atomi's own habit is to begin in bed, before getting up. A gentle awakening of the body's senses.</span>
+        </p>
+      </div>
+
+      <div class="tip-card reveal">
+        <div class="tip-num">ii</div>
+        <h4 class="tip-title">
+          <span data-lang-content="ja">就寝前のリラックスタイムに</span>
+          <span data-lang-content="en">As an evening wind-down</span>
+        </h4>
+        <p class="tip-text">
+          <span data-lang-content="ja">1日の疲れを整える時間として。眠りにつく前の静かなひととき。</span>
+          <span data-lang-content="en">A way to settle the day's accumulated tension before sleep.</span>
+        </p>
+      </div>
+
+      <div class="tip-card reveal">
+        <div class="tip-num">iii</div>
+        <h4 class="tip-title">
+          <span data-lang-content="ja">「ながら時間」を活用</span>
+          <span data-lang-content="en">"Alongside time"</span>
+        </h4>
+        <p class="tip-text">
+          <span data-lang-content="ja">テレビを見ながら、ラジオを聞きながら。10分という短さだからこそ、続けやすい。</span>
+          <span data-lang-content="en">While watching television or listening to the radio. Ten minutes is short enough to keep going.</span>
+        </p>
+      </div>
+
+      <div class="tip-card reveal">
+        <div class="tip-num">iv</div>
+        <h4 class="tip-title">
+          <span data-lang-content="ja">家族や友人と一緒に</span>
+          <span data-lang-content="en">Together with family</span>
+        </h4>
+        <p class="tip-text">
+          <span data-lang-content="ja">3代でできる家族の習慣として(跡見家のように!)。世代を超えて共有できる時間。</span>
+          <span data-lang-content="en">A practice that can span three generations — as it does in the Atomi family.</span>
+        </p>
+      </div>
+
+      <div class="tip-card reveal">
+        <div class="tip-num">v</div>
+        <h4 class="tip-title">
+          <span data-lang-content="ja">記録をつけてみる</span>
+          <span data-lang-content="en">Keep a simple record</span>
+        </h4>
+        <p class="tip-text">
+          <span data-lang-content="ja">カレンダーに○をつけるだけでも続けやすくなります。続けた跡が、自分への励みに。</span>
+          <span data-lang-content="en">Even just a mark on a calendar each day can help. A simple trace of practice becomes its own encouragement.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 6: FAQ ========== -->
+<section id="faq">
+  <span class="section-num">06 — <span data-lang-content="ja" class="inline">よくあるご質問</span><span data-lang-content="en" class="inline">FAQ</span></span>
+  <h2>
+    <span data-lang-content="ja">よくあるご質問</span>
+    <span data-lang-content="en">Frequently Asked Questions</span>
+  </h2>
+
+  <div style="margin-top: 2.5rem;">
+    <details class="faq-item reveal">
+      <summary class="faq-question">
+        <span data-lang-content="ja">Q1. 何歳から始められますか?</span>
+        <span data-lang-content="en">Q1. Is there an age limit?</span>
+      </summary>
+      <div class="faq-answer">
+        <span data-lang-content="ja">健康な方であれば、年齢制限はありません。私たちの研究では成人を対象としましたが、跡見順子先生(81歳)も毎日続けておられます。お子様の場合は、保護者の方とご一緒にお試しください。</span>
+        <span data-lang-content="en">There is no upper age limit for healthy individuals. Our study examined adults, and Professor Atomi (81) practices daily. For children, please practice together with a guardian.</span>
+      </div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary class="faq-question">
+        <span data-lang-content="ja">Q2. 持病があっても大丈夫ですか?</span>
+        <span data-lang-content="en">Q2. I have a chronic condition — is it safe?</span>
+      </summary>
+      <div class="faq-answer">
+        <span data-lang-content="ja">腰痛、膝痛、心疾患、骨粗鬆症などの持病をお持ちの方は、必ず事前に主治医にご相談ください。動作中に痛みや違和感を感じた場合は、すぐに中止してください。</span>
+        <span data-lang-content="en">If you have lower back pain, knee pain, cardiac conditions, osteoporosis, or any other chronic condition, please consult your physician before beginning. Stop immediately if you feel pain or discomfort.</span>
+      </div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary class="faq-question">
+        <span data-lang-content="ja">Q3. 妊娠中でも大丈夫ですか?</span>
+        <span data-lang-content="en">Q3. Is it safe during pregnancy?</span>
+      </summary>
+      <div class="faq-answer">
+        <span data-lang-content="ja">妊娠中の方は、必ず産科の主治医にご相談ください。仰向け姿勢が体調に影響する時期もありますので、無理をなさらないようお願いいたします。</span>
+        <span data-lang-content="en">Please consult your obstetrician. The supine position may not be appropriate during certain stages of pregnancy. Do not push yourself.</span>
+      </div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary class="faq-question">
+        <span data-lang-content="ja">Q4. 効果が出るまでどのくらいかかりますか?</span>
+        <span data-lang-content="en">Q4. How long until I see results?</span>
+      </summary>
+      <div class="faq-answer">
+        <span data-lang-content="ja">私たちの研究では、<strong>2週間で立位バランスと敏捷性の改善</strong>が確認されました。ただし個人差があります。</span>
+        <span data-lang-content="en">Our study confirmed improvements in standing balance and agility within <strong>two weeks</strong>. Individual responses may vary.</span>
+      </div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary class="faq-question">
+        <span data-lang-content="ja">Q5. 毎日続けないと効果はありませんか?</span>
+        <span data-lang-content="en">Q5. Do I have to practice daily?</span>
+      </summary>
+      <div class="faq-answer">
+        <span data-lang-content="ja">研究では「毎日10分・2週間」のプロトコルで効果を確認しました。週に数回でも続けることに意味はあると考えられますが、できれば毎日のルーティンとして取り入れていただくことをお勧めします。</span>
+        <span data-lang-content="en">Our study tested a "10 minutes daily for two weeks" protocol. Several times a week is still meaningful, but daily practice is what we recommend.</span>
+      </div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary class="faq-question">
+        <span data-lang-content="ja">Q6. 一般的な筋トレやヨガと、何が違いますか?</span>
+        <span data-lang-content="en">Q6. How is this different from strength training or yoga?</span>
+      </summary>
+      <div class="faq-answer">
+        <span data-lang-content="ja">仰臥位エクササイズの目的は、<strong>筋力増強や柔軟性向上そのもの</strong>ではなく、<strong>神経と筋肉の協応性を取り戻すこと</strong>です。他のエクササイズと組み合わせていただいて構いません。</span>
+        <span data-lang-content="en">The aim of the supine exercise is not strength gain or flexibility itself, but restoring <strong>the coordination between nerve and muscle.</strong> It can be combined with other forms of exercise.</span>
+      </div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary class="faq-question">
+        <span data-lang-content="ja">Q7. 介護施設・リハビリ施設で活用してもよいですか?</span>
+        <span data-lang-content="en">Q7. May we use this in a care or rehabilitation setting?</span>
+      </summary>
+      <div class="faq-answer">
+        <span data-lang-content="ja">もちろんです。プログラムの社会実装は私たちの願いでもあります。ご活用いただく際には、ぜひお問い合わせフォームよりご一報いただけますと幸いです。</span>
+        <span data-lang-content="en">Absolutely — bringing this program into care and rehabilitation contexts is precisely our hope. We would be grateful if you would let us know via the contact form.</span>
+      </div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary class="faq-question">
+        <span data-lang-content="ja">Q8. 動画を保存・共有してもよいですか?</span>
+        <span data-lang-content="en">Q8. May I save or share the video?</span>
+      </summary>
+      <div class="faq-answer">
+        <span data-lang-content="ja">個人での学習用としてはご自由にご活用ください。公開・配布・転用については、お問い合わせフォームよりご相談ください。</span>
+        <span data-lang-content="en">For personal learning, please use freely. For public sharing, distribution, or reuse, please contact us via the form.</span>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ========== SECTION 7: TEAM ========== -->
+<section id="team">
+  <span class="section-num">07 — <span data-lang-content="ja" class="inline">研究チーム</span><span data-lang-content="en" class="inline">Team</span></span>
+  <h2>
+    <span data-lang-content="ja">研究チーム</span>
+    <span data-lang-content="en">The Research Team</span>
+  </h2>
+
+  <div class="team-grid">
+    <div class="team-card lead reveal">
+      <div class="role-tag">
+        <span data-lang-content="ja">筆頭著者</span>
+        <span data-lang-content="en">Lead Author</span>
+      </div>
+      <div class="team-name">
+        <span data-lang-content="ja">跡見 綾</span>
+        <span data-lang-content="en">Aya Atomi</span>
+      </div>
+      <div class="team-affiliation">
+        <span data-lang-content="ja">東京農工大学博士後期課程(研究当時)</span>
+        <span data-lang-content="en">Doctoral student, Tokyo University of Agriculture and Technology (at time of study)</span>
+      </div>
+    </div>
+
+    <div class="team-card lead reveal">
+      <div class="role-tag">
+        <span data-lang-content="ja">研究デザイン担当</span>
+        <span data-lang-content="en">Study Design</span>
+      </div>
+      <div class="team-name">
+        <span data-lang-content="ja">跡見 友章</span>
+        <span data-lang-content="en">Tomoaki Atomi</span>
+      </div>
+      <div class="team-affiliation">
+        <span data-lang-content="ja">杏林大学 保健学部 教授<br>(理学療法士・姿勢制御専門)</span>
+        <span data-lang-content="en">Professor, Faculty of Health Sciences, Kyorin University<br>(Physical Therapist, postural control specialist)</span>
+      </div>
+    </div>
+
+    <div class="team-card lead reveal">
+      <div class="role-tag">
+        <span data-lang-content="ja">シニア著者</span>
+        <span data-lang-content="en">Senior Author</span>
+      </div>
+      <div class="team-name">
+        <span data-lang-content="ja">跡見 順子</span>
+        <span data-lang-content="en">Yoriko Atomi</span>
+      </div>
+      <div class="team-affiliation">
+        <span data-lang-content="ja">東京農工大学 客員教授<br>電気通信大学 脳・医工学研究センター 特任教授</span>
+        <span data-lang-content="en">Specially Appointed Professor, University of Electro-Communications<br>Visiting Professor, Tokyo University of Agriculture and Technology</span>
+      </div>
+    </div>
+
+    <div class="team-card reveal">
+      <div class="team-name">
+        <span data-lang-content="ja">清水 美穂</span>
+        <span data-lang-content="en">Miho Shimizu</span>
+      </div>
+      <div class="team-affiliation">
+        <span data-lang-content="ja">電気通信大学 脳・医工学研究センター 特任教授<br>東京農工大学 客員教授</span>
+        <span data-lang-content="en">Specially Appointed Professor, Center for Neuroscience and Biomedical Engineering, University of Electro-Communications</span>
+      </div>
+    </div>
+
+    <div class="team-card reveal">
+      <div class="team-name">
+        <span data-lang-content="ja">渡邊 敏行</span>
+        <span data-lang-content="en">Toshiyuki Watanabe</span>
+      </div>
+      <div class="team-affiliation">
+        <span data-lang-content="ja">東京農工大学 教授</span>
+        <span data-lang-content="en">Professor, Tokyo University of Agriculture and Technology</span>
+      </div>
+    </div>
+
+    <div class="team-card reveal">
+      <div class="team-name">
+        <span data-lang-content="ja">高野 渉</span>
+        <span data-lang-content="en">Wataru Takano</span>
+      </div>
+      <div class="team-affiliation">
+        <span data-lang-content="ja">大阪大学 数理・データ科学教育研究センター 特任教授</span>
+        <span data-lang-content="en">Specially Appointed Professor, Center for Mathematical and Data Sciences, Osaka University</span>
+      </div>
+    </div>
+
+    <div class="team-card reveal">
+      <div class="team-name">
+        <span data-lang-content="ja">佐藤 瑞樹</span>
+        <span data-lang-content="en">Mizuki Sato</span>
+      </div>
+      <div class="team-affiliation">
+        <span data-lang-content="ja">東京農工大学博士前期課程(研究当時)</span>
+        <span data-lang-content="en">Master's student, Tokyo University of Agriculture and Technology (at time of study)</span>
+      </div>
+    </div>
+
+    <div class="team-card reveal">
+      <div class="team-name">
+        <span data-lang-content="ja">大谷内 正輝</span>
+        <span data-lang-content="en">Masateru Oyauchi</span>
+      </div>
+      <div class="team-affiliation">
+        <span data-lang-content="ja">東京農工大学博士前期課程(研究当時)</span>
+        <span data-lang-content="en">Master's student, Tokyo University of Agriculture and Technology (at time of study)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 8: PAPER ========== -->
+<section id="paper">
+  <span class="section-num">08 — <span data-lang-content="ja" class="inline">論文・関連資料</span><span data-lang-content="en" class="inline">Resources</span></span>
+  <h2>
+    <span data-lang-content="ja">論文・関連資料</span>
+    <span data-lang-content="en">The Paper and Related Resources</span>
+  </h2>
+
+  <h3>
+    <span data-lang-content="ja">原著論文</span>
+    <span data-lang-content="en">Original Paper</span>
+  </h3>
+
+  <div class="paper-citation reveal">
+    <span class="authors">Atomi A, Sato M, Oyauchi M, Takano W, Shimizu M, Watanabe T, Atomi T, Atomi Y.</span>
+    A supine exercise program linking trunk stability with lower extremity coordination is associated with improved body balance and agility: A study using randomized crossover and pre-post trial designs.
+    <span class="journal">PLOS One</span> 21(4): e0345749, 2026.
+    <br><br>
+    <a href="https://doi.org/10.1371/journal.pone.0345749" class="read-paper-link" target="_blank" rel="noopener">
+      <span data-lang-content="ja">論文を読む(オープンアクセス)</span>
+      <span data-lang-content="en">Read the paper (Open Access)</span>
+    </a>
+  </div>
+
+  <h3>
+    <span data-lang-content="ja">プレスリリース</span>
+    <span data-lang-content="en">Press Releases</span>
+  </h3>
+
+  <ul class="resources-list reveal">
+    <li><a href="https://www.tuat.ac.jp/documents/tuat/outline/disclosure/pressrelease/2026/20260507_01.pdf" target="_blank" rel="noopener">
+      <span data-lang-content="ja">東京農工大学 プレスリリース(PDF)</span>
+      <span data-lang-content="en">Tokyo University of Agriculture and Technology (PDF)</span>
+    </a></li>
+    <li><a href="https://www.uec.ac.jp/news/newsrelease/2026/20260507_7667.html" target="_blank" rel="noopener">
+      <span data-lang-content="ja">電気通信大学 ニュースリリース</span>
+      <span data-lang-content="en">University of Electro-Communications</span>
+    </a></li>
+    <li><a href="https://prtimes.jp/main/html/rd/p/000000048.000131431.html" target="_blank" rel="noopener">
+      <span data-lang-content="ja">PR TIMES 配信記事</span>
+      <span data-lang-content="en">PR TIMES distribution</span>
+    </a></li>
+  </ul>
+</section>
+
+<!-- ========== SECTION 9: MEDIA ========== -->
+<section id="media">
+  <span class="section-num">09 — <span data-lang-content="ja" class="inline">メディア掲載</span><span data-lang-content="en" class="inline">In the Media</span></span>
+  <h2>
+    <span data-lang-content="ja">メディアでのご紹介</span>
+    <span data-lang-content="en">In the Media</span>
+  </h2>
+
+  <div class="media-intro reveal">
+    <p data-lang-content="ja">本研究は、論文公開後10日間で、<strong>9言語圏・37以上の国内外メディア</strong>でご紹介いただいております(2026年5月10日時点)。</p>
+    <p data-lang-content="en">Within ten days of publication, this study has been featured in <strong>more than 37 international and domestic media outlets across nine language regions</strong> (as of 10 May 2026).</p>
+  </div>
+
+  <h3>
+    <span data-lang-content="ja">主な海外メディア</span>
+    <span data-lang-content="en">Major International Coverage</span>
+  </h3>
+
+  <ul class="media-list reveal">
+    <li><a href="https://www.nbcnews.com/health/aging/core-toe-foot-exercises-improve-balance-agility-study-rcna341960" target="_blank" rel="noopener">NBC News (USA)<span class="interview-badge">interview</span></a></li>
+    <li><a href="https://www.medicalnewstoday.com/articles/10-minute-daily-floor-based-workout-could-improve-balance-agility" target="_blank" rel="noopener">Medical News Today (USA)<span class="interview-badge">interview</span></a></li>
+    <li><a href="https://www.foxnews.com/health/10-minutes-daily-floor-exercises-may-improve-balance-agility-study-finds" target="_blank" rel="noopener">Fox News Digital (USA)<span class="interview-badge">interview</span></a></li>
+    <li><a href="https://www.outsideonline.com/health/training-performance/workout-lying-down-study/" target="_blank" rel="noopener">Outside Online (USA)</a></li>
+    <li><a href="https://medicalxpress.com/news/2026-05-stronger-minutes-simple-floor-day.html" target="_blank" rel="noopener">Medical Xpress (USA)</a></li>
+    <li><a href="https://www.heilpraxisnet.de/naturheilpraxis/zehn-minuten-uebungen-im-liegen-fuer-gleichgewicht-flexibilitaet-beweglichkeit-20260509608077/" target="_blank" rel="noopener">Heilpraxis (Germany)</a></li>
+    <li><a href="https://www.pressesante.com/prevention-des-chutes-10-minutes-au-sol-pour-gagner-en-equilibre-selon-cette-etude/" target="_blank" rel="noopener">Presse Santé (France)</a></li>
+    <li><a href="https://www.eldebate.com/salud-y-bienestar/bienestar/20260504/diez-minutos-ejercicio-dia-tumbado-bastan-mejorar-equilibrio-dos-semanas_412671.html" target="_blank" rel="noopener">El Debate (Spain)</a></li>
+    <li><a href="https://www.donga.com/news/It/article/all/20260504/133856999/2" target="_blank" rel="noopener">東亜日報 / The Dong-A Ilbo (Korea)</a></li>
+    <li><a href="https://www.miragenews.com/new-10-minute-daily-exercise-boosts-balance-in-1664506/" target="_blank" rel="noopener">Mirage News (Australia)</a></li>
+  </ul>
+
+  <h3 style="margin-top: 3.5rem;">
+    <span data-lang-content="ja">主な国内発信</span>
+    <span data-lang-content="en">Major Domestic Coverage</span>
+  </h3>
+
+  <ul class="media-list reveal">
+    <li><a href="https://prtimes.jp/main/html/rd/p/000000048.000131431.html" target="_blank" rel="noopener">PR TIMES</a></li>
+    <li><a href="https://news.livedoor.com/pr_article/detail/31204805/" target="_blank" rel="noopener">livedoorニュース</a></li>
+    <li><a href="https://www.mapion.co.jp/news/release/000000048.000131431-all/" target="_blank" rel="noopener">マピオンニュース</a></li>
+    <li><a href="https://www.nikkei.com/compass/content/PRTKDB000000048_000131431/" target="_blank" rel="noopener">日経COMPASS</a></li>
+  </ul>
+</section>
+
+<!-- ========== SECTION 10: CONTACT ========== -->
+<section id="contact">
+  <span class="section-num">10 — <span data-lang-content="ja" class="inline">お問い合わせ</span><span data-lang-content="en" class="inline">Contact</span></span>
+  <h2>
+    <span data-lang-content="ja">お問い合わせ</span>
+    <span data-lang-content="en">Contact Us</span>
+  </h2>
+
+  <div class="contact-form reveal">
+    <p data-lang-content="ja">このエクササイズについて、研究内容について、また、介護施設・リハビリ施設等での実践についてご質問・ご相談がございましたら、下記フォームよりお気軽にお問い合わせください。</p>
+    <p data-lang-content="en">For questions about the exercise, the research, or its practical use in care and rehabilitation settings, please feel free to reach us via the form below.</p>
+
+    <h3>
+      <span data-lang-content="ja">お問い合わせの種類</span>
+      <span data-lang-content="en">Type of Inquiry</span>
+    </h3>
+
+    <ul class="checkbox-group" data-lang-content="ja">
+      <li>エクササイズの実践方法について</li>
+      <li>研究内容について(取材依頼含む)</li>
+      <li>介護施設・リハビリ施設での実践について</li>
+      <li>講演・教育プログラムのご依頼</li>
+      <li>共同研究のご相談</li>
+      <li>その他</li>
+    </ul>
+    <ul class="checkbox-group" data-lang-content="en">
+      <li>About the practice of the exercise</li>
+      <li>About the research (including media inquiries)</li>
+      <li>Use in care or rehabilitation settings</li>
+      <li>Lecture or educational program request</li>
+      <li>Collaborative research inquiry</li>
+      <li>Other</li>
+    </ul>
+
+    <p style="margin-top: 2rem; font-style: italic; color: var(--ink-muted); font-size: 0.95rem; text-align: center;">
+      <span data-lang-content="ja">[ WordPress Contact Form 7 などで実装予定 ]</span>
+      <span data-lang-content="en">[ To be implemented with WordPress Contact Form 7 or equivalent ]</span>
+    </p>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-inner">
+    <ul class="footer-links">
+      <li><a href="#"><span data-lang-content="ja">跡見・清水研究室 トップ</span><span data-lang-content="en">Lab Home</span></a></li>
+      <li><a href="https://www.brain.uec.ac.jp/" target="_blank" rel="noopener"><span data-lang-content="ja">電通大 脳・医工学研究センター</span><span data-lang-content="en">UEC Brain Engineering</span></a></li>
+      <li><a href="https://www.kyorin-u.ac.jp/univ/user/health/" target="_blank" rel="noopener"><span data-lang-content="ja">杏林大学 保健学部</span><span data-lang-content="en">Kyorin Univ. Health Sciences</span></a></li>
+    </ul>
+
+    <div class="footer-divider"></div>
+
+    <div class="copyright">© 2026 跡見・清水研究室 / Atomi–Shimizu Laboratory. All rights reserved.</div>
+
+    <div class="disclaimer">
+      <span data-lang-content="ja">本ページの内容は、医学的助言を提供するものではありません。健康状態に不安がある方は、必ず医療専門家にご相談ください。</span>
+      <span data-lang-content="en">The content on this page does not constitute medical advice. Please consult a qualified medical professional regarding any health concerns.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Language switching
+  const langButtons = document.querySelectorAll('.lang-btn');
+  langButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.getAttribute('data-set-lang');
+      document.body.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang);
+      langButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      // Persist preference
+      try { localStorage.setItem('preferred-lang', lang); } catch(e) {}
+    });
+  });
+
+  // Restore language preference
+  try {
+    const savedLang = localStorage.getItem('preferred-lang');
+    if (savedLang === 'en' || savedLang === 'ja') {
+      document.body.setAttribute('data-lang', savedLang);
+      document.documentElement.setAttribute('lang', savedLang);
+      langButtons.forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-set-lang') === savedLang);
+      });
+    }
+  } catch(e) {}
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
